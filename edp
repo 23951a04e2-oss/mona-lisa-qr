@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mona Lisa - QR Information</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    img {
+      width: 250px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Mona Lisa</h1>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg" alt="Mona Lisa">
+    <p id="info"></p>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    if (id === "monalisa") {
+      document.getElementById("info").innerHTML = `
+        <b>Artist:</b> Leonardo da Vinci <br><br>
+        <b>Year:</b> 1503–1506 <br><br>
+        <b>Location:</b> Louvre Museum, Paris <br><br>
+        <b>Description:</b> The Mona Lisa is one of the most famous paintings in the world,
+        known for her mysterious smile and detailed background.
+      `;
+    } else {
+      document.getElementById("info").innerText =
+        "Invalid QR Code. Information not found.";
+    }
+  </script>
+
+</body>
+</html>
